@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #fef3c7 0%, #fef08a 50%, #fed7aa 100%);
+  min-height: 100vh;
+}
+
+/* Custom Tom & Jerry themed animations */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+/* Add a cheese pattern overlay (optional) */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  background-image: 
+    radial-gradient(circle at 20% 30%, #fbbf24 2%, transparent 2%),
+    radial-gradient(circle at 60% 70%, #fbbf24 2%, transparent 2%),
+    radial-gradient(circle at 80% 20%, #fbbf24 2%, transparent 2%),
+    radial-gradient(circle at 40% 80%, #fbbf24 2%, transparent 2%);
+  background-size: 100px 100px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
